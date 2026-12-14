@@ -1,0 +1,19 @@
+// SPDX-License-Identifier: Apache-2.0
+
+android_app_import {
+    name: "VertexModuleMetadata",
+    owner: "google",
+    apk: "ModuleMetadataGoogle.apk",
+    overrides: ["ModuleMetadata"],
+    preprocessed: true,
+    presigned: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+runtime_resource_overlay {
+    name: "GmsModuleMetadataOverlay",
+    product_specific: true,
+}

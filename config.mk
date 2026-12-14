@@ -11,6 +11,15 @@ endif
 # Automated
 $(call inherit-product, vendor/google/gms/gms-vendor.mk)
 
+# A full Mainline distribution supplies its own provider and overlay.
+ifneq ($(TARGET_EXCLUDE_GMODULES), true)
+ifeq ($(wildcard vendor/google/modules/build/mainline_modules.mk),)
+PRODUCT_PACKAGES += \
+    VertexModuleMetadata \
+    GmsModuleMetadataOverlay
+endif
+endif
+
 # Android Build system uncompresses DEX files (classes*.dex) in the privileged
 # apps by default, which breaks APK v2/v3 signature. Because some privileged
 # GMS apps are still shipped with compressed DEX, we need to disable
