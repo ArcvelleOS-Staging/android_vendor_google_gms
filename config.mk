@@ -11,6 +11,20 @@ endif
 # Automated
 $(call inherit-product, vendor/google/gms/gms-vendor.mk)
 
+ifeq ($(TARGET_SUPPORTS_NOW_PLAYING), true)
+# Default to ACD only when this product has a Qualcomm music model.
+ifneq ($(wildcard vendor/*/$(patsubst aospa_%,%,$(TARGET_PRODUCT))/proprietary/vendor/etc/models/acd/music.eai),)
+TARGET_NOW_PLAYING_ENGINE ?= qcom_acd
+endif
+ifeq ($(TARGET_NOW_PLAYING_ENGINE), qcom_acd)
+PRODUCT_COPY_FILES += \
+    vendor/google/gms/nowplaying/qcom-acd.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/nowplaying-qcom-acd.xml \
+    vendor/google/gms/nowplaying/music_detector.descriptor:$(TARGET_COPY_OUT_PRODUCT)/etc/firmware/music_detector.descriptor \
+    vendor/google/gms/nowplaying/music_detector.sound_model:$(TARGET_COPY_OUT_PRODUCT)/etc/firmware/music_detector.sound_model \
+    vendor/google/gms/nowplaying/music_detector.sound_model_tflite:$(TARGET_COPY_OUT_PRODUCT)/etc/firmware/music_detector.sound_model_tflite
+endif
+endif
+
 # A full Mainline distribution supplies its own provider and overlay.
 ifneq ($(TARGET_EXCLUDE_GMODULES), true)
 ifeq ($(wildcard vendor/google/modules/build/mainline_modules.mk),)
