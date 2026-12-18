@@ -4,6 +4,10 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+ifneq ($(wildcard vendor/google/gms/.split-packages-failed),)
+$(error GMS split package verification failed. Check vendor/google/gms and source build/envsetup.sh again)
+endif
+
 # Automated
 $(call inherit-product, vendor/google/gms/gms-vendor.mk)
 
