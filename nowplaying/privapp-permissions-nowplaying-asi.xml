@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <!-- The Pixel build of ASI also requests Personal Context access, unrelated to music. -->
+    <privapp-permissions package="com.google.android.as">
+        <deny-permission name="android.permission.PERSONAL_CONTEXT_HOST_INSIGHT_SURFACE" />
+        <deny-permission name="android.permission.PERSONAL_CONTEXT_RECEIVE_INSIGHTS" />
+    </privapp-permissions>
+</permissions>

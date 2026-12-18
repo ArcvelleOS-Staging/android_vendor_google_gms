@@ -12,6 +12,19 @@ endif
 $(call inherit-product, vendor/google/gms/gms-vendor.mk)
 
 ifeq ($(TARGET_SUPPORTS_NOW_PLAYING), true)
+# Keep the recognizer, Private Compute Services and the history app together.
+PRODUCT_PACKAGES += \
+    DevicePersonalizationAiAiPrebuiltPixel2026 \
+    DeviceIntelligenceNetworkPrebuiltAstrea \
+    NowPlayingPrebuilt
+
+PRODUCT_COPY_FILES += \
+    vendor/google/gms/nowplaying/pixel_experience_2025.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/pixel_experience_2025.xml \
+    vendor/google/gms/nowplaying/pixel_experience_2026.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/pixel_experience_2026.xml \
+    vendor/google/gms/nowplaying/privapp-permissions-nowplaying-asi.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-nowplaying-asi.xml \
+    vendor/google/gms/nowplaying/nowplaying_app_26q1.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/nowplaying_app_26q1.xml \
+    vendor/google/gms/nowplaying/default-permissions_nowplaying.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default-permissions_nowplaying.xml
+
 # Default to ACD only when this product has a Qualcomm music model.
 ifneq ($(wildcard vendor/*/$(patsubst aospa_%,%,$(TARGET_PRODUCT))/proprietary/vendor/etc/models/acd/music.eai),)
 TARGET_NOW_PLAYING_ENGINE ?= qcom_acd
