@@ -1,0 +1,39 @@
+// SPDX-License-Identifier: Apache-2.0
+
+android_app_import {
+    name: "DevicePersonalizationAiAiPrebuiltPixel2026",
+    owner: "google",
+    apk: "DevicePersonalizationAiAiPrebuiltPixel2026.zip",
+    extract_apk: "DevicePersonalizationAiAiPrebuiltPixel2026.apk",
+    overrides: ["DevicePersonalizationPrebuiltPixel2020"],
+    privileged: true,
+    product_specific: true,
+    preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "DeviceIntelligenceNetworkPrebuiltAstrea",
+    owner: "google",
+    apk: "DeviceIntelligenceNetworkPrebuiltAstrea.apk",
+    overrides: ["DeviceIntelligenceNetworkPrebuilt"],
+    privileged: true,
+    product_specific: true,
+    preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "NowPlayingPrebuilt",
+    owner: "google",
+    apk: "NowPlayingPrebuilt.apk",
+    product_specific: true,
+    preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
