@@ -3,4 +3,9 @@
     <!-- Both features are required by the standalone Now Playing app. -->
     <feature name="com.google.android.feature.PIXEL_2021_EXPERIENCE" />
     <feature name="com.google.android.feature.NOW_PLAYING_APP_26Q1" />
+    <!-- Match the standalone client associations with ASI and Private Compute Services. -->
+    <allow-association target="com.google.android.as.oss" allowed="com.google.android.apps.pixel.nowplaying" />
+    <allow-association target="com.google.android.apps.pixel.nowplaying" allowed="com.google.android.as.oss" />
+    <allow-association target="com.google.android.as" allowed="com.google.android.apps.pixel.nowplaying" />
+    <allow-association target="com.google.android.apps.pixel.nowplaying" allowed="com.google.android.as" />
 </config>
